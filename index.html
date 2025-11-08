@@ -1,0 +1,593 @@
+import React, { useState } from ‘react’;
+import { ChevronLeft, ChevronRight, Printer } from ‘lucide-react’;
+
+const BusinessLawRevision = () => {
+const [currentPage, setCurrentPage] = useState(0);
+
+const slides = [
+// Slide 1: Title & Overview
+{
+title: “Business Law Revision”,
+titleAr: “مراجعة قانون الأعمال”,
+content: (
+<div className="space-y-6">
+<div className="text-center mb-8">
+<h1 className="text-3xl font-bold text-blue-900 mb-2">Poly Candles Case Study</h1>
+<h2 className="text-2xl font-bold text-blue-700">دراسة حالة شموع بولي</h2>
+</div>
+
+```
+      <div className="bg-blue-50 p-6 rounded-lg">
+        <h3 className="font-bold text-lg mb-3 text-blue-900">Case Overview</h3>
+        <p className="text-sm leading-relaxed">
+          Jalal, a Bahraini entrepreneur, owns Poly Candles, a handcrafted candle business with two branches in Saar and Adliya. 
+          The story follows a series of legal issues he faces, touching almost every topic in business law — contracts, torts, 
+          employment, consumer protection, and international trade.
+        </p>
+      </div>
+
+      <div className="grid grid-cols-2 gap-4 text-sm">
+        <div className="bg-white p-4 rounded border-l-4 border-blue-500">
+          <h4 className="font-bold mb-2">Contract Issues</h4>
+          <ul className="space-y-1 text-xs">
+            <li>• Unwritten Loan</li>
+            <li>• Breach of Lease</li>
+            <li>• Contract Variation</li>
+            <li>• Coerced Contract</li>
+          </ul>
+        </div>
+        <div className="bg-white p-4 rounded border-l-4 border-green-500">
+          <h4 className="font-bold mb-2">Tort & Consumer Law</h4>
+          <ul className="space-y-1 text-xs">
+            <li>• Negligence (Pokemon case)</li>
+            <li>• Misrepresentation</li>
+            <li>• Consumer Rights</li>
+            <li>• Late Delivery</li>
+          </ul>
+        </div>
+        <div className="bg-white p-4 rounded border-l-4 border-purple-500">
+          <h4 className="font-bold mb-2">Special Situations</h4>
+          <ul className="space-y-1 text-xs">
+            <li>• Mistake in Contract</li>
+            <li>• Incapacity (Sadeq)</li>
+            <li>• Frustration (Earthquake)</li>
+            <li>• Reward Offer Issue</li>
+          </ul>
+        </div>
+        <div className="bg-white p-4 rounded border-l-4 border-orange-500">
+          <h4 className="font-bold mb-2">International Trade</h4>
+          <ul className="space-y-1 text-xs">
+            <li>• CIF Delivery Terms</li>
+            <li>• Tokomoto LLC Dispute</li>
+            <li>• Breach with Steak & Cake</li>
+            <li>• Artist John's Portrait</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  )
+},
+
+// Slide 2: Questions 1-5
+{
+  title: "A. Contract Formation (Offer, Acceptance, Consideration)",
+  titleAr: "أ. تكوين العقد (الإيجاب والقبول والمقابل)",
+  content: (
+    <div className="space-y-3">
+      {[
+        {
+          q: "1. Jalal's oral loan agreement with Hasan is…",
+          options: ["A. Void", "B. Enforceable oral contract ✅", "C. Unenforceable by law", "D. Valid only if notarized"],
+          exp: "Oral agreements are valid unless law requires writing."
+        },
+        {
+          q: "2. Qasim's 'I'll think about it' email is…",
+          options: ["A. Acceptance", "B. Counter-offer", "C. Invitation to treat ✅", "D. Rejection"],
+          exp: "Not a firm acceptance, just an invitation to discuss."
+        },
+        {
+          q: "3. Hamad's call 'I'll take them' followed by Jalal's silence means…",
+          options: ["A. Contract formed", "B. No contract ✅", "C. Acceptance implied", "D. Quasi contract"],
+          exp: "Silence ≠ acceptance."
+        },
+        {
+          q: "4. The Budaiya Road sign 'Best Ever Offer! BHD 350!' is legally…",
+          options: ["A. A binding offer", "B. Invitation to treat ✅", "C. A promise", "D. Counter-offer"],
+          exp: "Ads are invitations to treat."
+        },
+        {
+          q: "5. Jalal's '30 minutes or free' delivery policy creates…",
+          options: ["A. No contract", "B. Unilateral contract ✅", "C. Quasi contract", "D. Void promise"],
+          exp: "A unilateral offer accepted by performance."
+        }
+      ].map((item, idx) => (
+        <div key={idx} className="bg-white p-3 rounded-lg border border-gray-200">
+          <p className="font-semibold text-sm mb-2">{item.q}</p>
+          <div className="grid grid-cols-2 gap-1 text-xs mb-2">
+            {item.options.map((opt, i) => (
+              <p key={i} className={opt.includes('✅') ? 'text-green-700 font-bold' : ''}>{opt}</p>
+            ))}
+          </div>
+          <p className="text-xs text-gray-600 italic bg-blue-50 p-2 rounded">💡 {item.exp}</p>
+        </div>
+      ))}
+    </div>
+  )
+},
+
+// Slide 3: Questions 6-10
+{
+  title: "A. Contract Formation (continued)",
+  titleAr: "أ. تكوين العقد (تابع)",
+  content: (
+    <div className="space-y-3">
+      {[
+        {
+          q: "6. Jalal's promise to pay Noor extra for early completion is…",
+          options: ["A. Void for lack of writing", "B. Valid modification ✅", "C. Voidable", "D. Past consideration"],
+          exp: "New consideration (early completion) = valid."
+        },
+        {
+          q: "7. Fatima found the dog without knowing about the reward. She can claim it…",
+          options: ["A. Yes, she found it", "B. No, she didn't know of the offer ✅", "C. Yes, because Jalal benefited", "D. Only if Jalal agrees"],
+          exp: "Must know of offer to accept it."
+        },
+        {
+          q: "8. Offer and acceptance must be communicated…",
+          options: ["A. Orally only", "B. In writing", "C. Clearly between parties ✅", "D. After performance"],
+          exp: "Clarity is essential for valid contracts."
+        },
+        {
+          q: "9. A valid contract requires…",
+          options: ["A. Offer, acceptance, price", "B. Offer, acceptance, intention, consideration ✅", "C. Promise and delivery", "D. Writing and signature"],
+          exp: "The four elements of a valid contract."
+        },
+        {
+          q: "10. The price error (BHD 1000 instead of 100) represents…",
+          options: ["A. Bilateral mistake", "B. Unilateral mistake ✅", "C. Fraud", "D. Misrepresentation"],
+          exp: "One party mistaken about term; not binding if obvious."
+        }
+      ].map((item, idx) => (
+        <div key={idx} className="bg-white p-3 rounded-lg border border-gray-200">
+          <p className="font-semibold text-sm mb-2">{item.q}</p>
+          <div className="grid grid-cols-2 gap-1 text-xs mb-2">
+            {item.options.map((opt, i) => (
+              <p key={i} className={opt.includes('✅') ? 'text-green-700 font-bold' : ''}>{opt}</p>
+            ))}
+          </div>
+          <p className="text-xs text-gray-600 italic bg-blue-50 p-2 rounded">💡 {item.exp}</p>
+        </div>
+      ))}
+    </div>
+  )
+},
+
+// Slide 4: Questions 11-15
+{
+  title: "B. Contractual Capacity & Legality",
+  titleAr: "ب. الأهلية القانونية والشرعية",
+  content: (
+    <div className="space-y-3">
+      {[
+        {
+          q: "11. Sadeq (declared insane) enters a contract to buy the branch. The contract is…",
+          options: ["A. Valid", "B. Void ✅", "C. Voidable", "D. Enforceable"],
+          exp: "Insane person lacks legal capacity."
+        },
+        {
+          q: "12. Hanan (19 years old, healthy) can legally contract because…",
+          options: ["A. Minors can't", "B. She has mental capacity", "C. She is over 18 and sane", "D. Both B & C ✅"],
+          exp: "Capacity requires age and sound mind."
+        },
+        {
+          q: "13. Mansoor breaking quarantine law shows…",
+          options: ["A. Lack of capacity", "B. Criminal conduct ✅", "C. Contractual liability", "D. Tort"],
+          exp: "Violating public health law = criminal act."
+        },
+        {
+          q: "14. A contract obtained through threats (Rawan's case) is…",
+          options: ["A. Valid", "B. Void", "C. Voidable by victim ✅", "D. Enforceable"],
+          exp: "Duress = voidable by the coerced party."
+        },
+        {
+          q: "15. Contracts made for illegal acts are…",
+          options: ["A. Valid", "B. Voidable", "C. Void ✅", "D. Conditional"],
+          exp: "Illegal purpose = void contract."
+        }
+      ].map((item, idx) => (
+        <div key={idx} className="bg-white p-3 rounded-lg border border-gray-200">
+          <p className="font-semibold text-sm mb-2">{item.q}</p>
+          <div className="grid grid-cols-2 gap-1 text-xs mb-2">
+            {item.options.map((opt, i) => (
+              <p key={i} className={opt.includes('✅') ? 'text-green-700 font-bold' : ''}>{opt}</p>
+            ))}
+          </div>
+          <p className="text-xs text-gray-600 italic bg-blue-50 p-2 rounded">💡 {item.exp}</p>
+        </div>
+      ))}
+    </div>
+  )
+},
+
+// Slide 5: Questions 16-20
+{
+  title: "C. Consideration and Promises",
+  titleAr: "ج. المقابل والوعود",
+  content: (
+    <div className="space-y-3">
+      {[
+        {
+          q: "16. Consideration means…",
+          options: ["A. A promise only", "B. Benefit or detriment exchanged ✅", "C. Goodwill", "D. Free act"],
+          exp: "Something of value exchanged."
+        },
+        {
+          q: "17. Noor's extra payment promise is enforceable because…",
+          options: ["A. She worked harder", "B. It's written", "C. She provided new consideration ✅", "D. She's employee"],
+          exp: "Early completion = fresh consideration."
+        },
+        {
+          q: "18. Hasan's loan with no written proof can be enforced if…",
+          options: ["A. Hasan proves it with evidence", "B. Jalal admits verbally", "C. It's under family relationship", "D. Both A & B ✅"],
+          exp: "Oral proof or admission can prove it."
+        },
+        {
+          q: "19. If Jalal promised Fatima payment after she returned the dog, that's…",
+          options: ["A. Past consideration (not valid) ✅", "B. Future contract", "C. Void", "D. Quasi contract"],
+          exp: "Act done before promise = past consideration."
+        },
+        {
+          q: "20. 'If we don't deliver in 30 minutes, it's free' means…",
+          options: ["A. Invitation to treat", "B. Offer to the world ✅", "C. Private agreement", "D. Non-binding"],
+          exp: "Similar to Carlill v. Carbolic Smoke Ball case."
+        }
+      ].map((item, idx) => (
+        <div key={idx} className="bg-white p-3 rounded-lg border border-gray-200">
+          <p className="font-semibold text-sm mb-2">{item.q}</p>
+          <div className="grid grid-cols-2 gap-1 text-xs mb-2">
+            {item.options.map((opt, i) => (
+              <p key={i} className={opt.includes('✅') ? 'text-green-700 font-bold' : ''}>{opt}</p>
+            ))}
+          </div>
+          <p className="text-xs text-gray-600 italic bg-blue-50 p-2 rounded">💡 {item.exp}</p>
+        </div>
+      ))}
+    </div>
+  )
+},
+
+// Slide 6: Questions 21-25
+{
+  title: "D. Breach, Remedies, Discharge",
+  titleAr: "د. الإخلال والعلاجات والإنهاء",
+  content: (
+    <div className="space-y-3">
+      {[
+        {
+          q: "21. Noor completing her job satisfies contract by…",
+          options: ["A. Performance ✅", "B. Breach", "C. Frustration", "D. Offer"],
+          exp: "Completion = discharge by performance."
+        },
+        {
+          q: "22. Jalal refusing to pay rent is a…",
+          options: ["A. Breach ✅", "B. Fraud", "C. Void", "D. Tort"],
+          exp: "Failing obligation = breach."
+        },
+        {
+          q: "23. Earthquake preventing delivery (Khalifa) is…",
+          options: ["A. Breach", "B. Frustration ✅", "C. Anticipatory breach", "D. Duress"],
+          exp: "Impossibility = frustration."
+        },
+        {
+          q: "24. Steak & Cake receiving water candles is…",
+          options: ["A. Breach of warranty", "B. Breach of condition ✅", "C. No breach", "D. Misrepresentation"],
+          exp: "Condition breached (product not as agreed)."
+        },
+        {
+          q: "25. John's bad portrait is…",
+          options: ["A. Minor breach", "B. Breach of condition ✅", "C. Valid performance", "D. Frustration"],
+          exp: "Major deviation = fundamental breach."
+        }
+      ].map((item, idx) => (
+        <div key={idx} className="bg-white p-3 rounded-lg border border-gray-200">
+          <p className="font-semibold text-sm mb-2">{item.q}</p>
+          <div className="grid grid-cols-2 gap-1 text-xs mb-2">
+            {item.options.map((opt, i) => (
+              <p key={i} className={opt.includes('✅') ? 'text-green-700 font-bold' : ''}>{opt}</p>
+            ))}
+          </div>
+          <p className="text-xs text-gray-600 italic bg-blue-50 p-2 rounded">💡 {item.exp}</p>
+        </div>
+      ))}
+    </div>
+  )
+},
+
+// Slide 7: Questions 26-30
+{
+  title: "D. Breach, Remedies, Discharge (continued)",
+  titleAr: "د. الإخلال والعلاجات والإنهاء (تابع)",
+  content: (
+    <div className="space-y-3">
+      {[
+        {
+          q: "26. Remedies for breach include…",
+          options: ["A. Compensation", "B. Termination", "C. Specific performance", "D. All of the above ✅"],
+          exp: "All are possible legal remedies."
+        },
+        {
+          q: "27. Specific performance means…",
+          options: ["A. Paying damages", "B. Court orders to perform the contract ✅", "C. Cancelling contract", "D. Partial refund"],
+          exp: "Equitable remedy requiring fulfillment."
+        },
+        {
+          q: "28. If contract is frustrated, parties are…",
+          options: ["A. Still bound", "B. Discharged ✅", "C. Liable for damages", "D. In breach"],
+          exp: "Frustration releases both parties."
+        },
+        {
+          q: "29. Late delivery to Jenan causes…",
+          options: ["A. Tort claim", "B. Breach of condition ✅", "C. Breach of warranty", "D. No breach"],
+          exp: "Time is essential term = condition."
+        },
+        {
+          q: "30. A landlord suing for rent is enforcing…",
+          options: ["A. Criminal law", "B. Civil obligation ✅", "C. Tort duty", "D. Employment right"],
+          exp: "Contractual civil claim."
+        }
+      ].map((item, idx) => (
+        <div key={idx} className="bg-white p-3 rounded-lg border border-gray-200">
+          <p className="font-semibold text-sm mb-2">{item.q}</p>
+          <div className="grid grid-cols-2 gap-1 text-xs mb-2">
+            {item.options.map((opt, i) => (
+              <p key={i} className={opt.includes('✅') ? 'text-green-700 font-bold' : ''}>{opt}</p>
+            ))}
+          </div>
+          <p className="text-xs text-gray-600 italic bg-blue-50 p-2 rounded">💡 {item.exp}</p>
+        </div>
+      ))}
+    </div>
+  )
+},
+
+// Slide 8: Questions 31-35
+{
+  title: "E. Misrepresentation, Mistake, Duress & Fraud",
+  titleAr: "ه. التضليل والخطأ والإكراه والاحتيال",
+  content: (
+    <div className="space-y-3">
+      {[
+        {
+          q: "31. Jalal lying about 'chemical-free' candles is…",
+          options: ["A. Fraudulent misrepresentation ✅", "B. Innocent", "C. Negligence", "D. Puffery"],
+          exp: "Knowingly false = fraudulent misrepresentation."
+        },
+        {
+          q: "32. Rawan's case involves…",
+          options: ["A. Fraud", "B. Duress ✅", "C. Misrepresentation", "D. Breach"],
+          exp: "Signed under threat."
+        },
+        {
+          q: "33. Yasser's overpricing due to error is…",
+          options: ["A. Common mistake", "B. Mutual mistake", "C. Unilateral mistake ✅", "D. No mistake"],
+          exp: "Only one party mistaken."
+        },
+        {
+          q: "34. Maryam's attack by Pokemon is…",
+          options: ["A. Breach of contract", "B. Tort of negligence", "C. Strict liability ✅", "D. No claim"],
+          exp: "Animal owner = strict liability."
+        },
+        {
+          q: "35. Zainab's reliance on Jalal's statement forms…",
+          options: ["A. Valid consent", "B. Misrepresentation ✅", "C. Void contract", "D. Offer"],
+          exp: "Misled into contract."
+        }
+      ].map((item, idx) => (
+        <div key={idx} className="bg-white p-3 rounded-lg border border-gray-200">
+          <p className="font-semibold text-sm mb-2">{item.q}</p>
+          <div className="grid grid-cols-2 gap-1 text-xs mb-2">
+            {item.options.map((opt, i) => (
+              <p key={i} className={opt.includes('✅') ? 'text-green-700 font-bold' : ''}>{opt}</p>
+            ))}
+          </div>
+          <p className="text-xs text-gray-600 italic bg-blue-50 p-2 rounded">💡 {item.exp}</p>
+        </div>
+      ))}
+    </div>
+  )
+},
+
+// Slide 9: Questions 36-40
+{
+  title: "F. Consumers and Tort Law",
+  titleAr: "و. حماية المستهلك وقانون المسؤولية التقصيرية",
+  content: (
+    <div className="space-y-3">
+      {[
+        {
+          q: "36. False advertising 'chemical-free' violates…",
+          options: ["A. Consumer Protection Law ✅", "B. Criminal Law", "C. Employment Law", "D. None"],
+          exp: "Misleading product claims breach consumer law."
+        },
+        {
+          q: "37. Maryam injured outside the shop = Jalal's duty of…",
+          options: ["A. No duty", "B. Care to visitors ✅", "C. Contract only", "D. Public duty only"],
+          exp: "Shop owner owes duty of care."
+        },
+        {
+          q: "38. Mansoor's attendance while infected may lead to…",
+          options: ["A. Civil suit", "B. Criminal fine ✅", "C. Contract cancellation", "D. Tort"],
+          exp: "Public health law breach = crime."
+        },
+        {
+          q: "39. If Noor slipped in the store while painting, claim under…",
+          options: ["A. Contract", "B. Tort ✅", "C. Consumer", "D. Employment"],
+          exp: "Physical harm = tort negligence."
+        },
+        {
+          q: "40. Negligence requires…",
+          options: ["A. Duty, breach, causation, damage ✅", "B. Intention", "C. Promise", "D. Writing"],
+          exp: "Four elements of negligence."
+        }
+      ].map((item, idx) => (
+        <div key={idx} className="bg-white p-3 rounded-lg border border-gray-200">
+          <p className="font-semibold text-sm mb-2">{item.q}</p>
+          <div className="grid grid-cols-2 gap-1 text-xs mb-2">
+            {item.options.map((opt, i) => (
+              <p key={i} className={opt.includes('✅') ? 'text-green-700 font-bold' : ''}>{opt}</p>
+            ))}
+          </div>
+          <p className="text-xs text-gray-600 italic bg-blue-50 p-2 rounded">💡 {item.exp}</p>
+        </div>
+      ))}
+    </div>
+  )
+},
+
+// Slide 10: Questions 41-45
+{
+  title: "G. International and Trade Law",
+  titleAr: "ز. القانون الدولي والتجارة",
+  content: (
+    <div className="space-y-3">
+      {[
+        {
+          q: "41. CIF means…",
+          options: ["A. Cost, Insurance, Freight ✅", "B. Contract In Force", "C. Cash in Full", "D. Cargo in Freight"],
+          exp: "Standard Incoterm."
+        },
+        {
+          q: "42. Under CIF, risk passes when…",
+          options: ["A. Goods shipped ✅", "B. Goods received", "C. Payment made", "D. Inspection done"],
+          exp: "On shipment."
+        },
+        {
+          q: "43. The Tokomoto contract governed by…",
+          options: ["A. Japanese law", "B. ICC", "C. Bahraini law ✅", "D. UN law"],
+          exp: "Clause says Bahrain jurisdiction."
+        },
+        {
+          q: "44. ICC trade terms governed by…",
+          options: ["A. UNCITRAL", "B. WTO", "C. International Chamber of Commerce ✅", "D. WIPO"],
+          exp: "CIF defined by ICC."
+        },
+        {
+          q: "45. If goods are damaged in transit under CIF, loss borne by…",
+          options: ["A. Seller", "B. Buyer ✅", "C. Shipper", "D. Both"],
+          exp: "Risk passes to buyer once shipped."
+        }
+      ].map((item, idx) => (
+        <div key={idx} className="bg-white p-3 rounded-lg border border-gray-200">
+          <p className="font-semibold text-sm mb-2">{item.q}</p>
+          <div className="grid grid-cols-2 gap-1 text-xs mb-2">
+            {item.options.map((opt, i) => (
+              <p key={i} className={opt.includes('✅') ? 'text-green-700 font-bold' : ''}>{opt}</p>
+            ))}
+          </div>
+          <p className="text-xs text-gray-600 italic bg-blue-50 p-2 rounded">💡 {item.exp}</p>
+        </div>
+      ))}
+    </div>
+  )
+},
+
+// Slide 11: Questions 46-50
+{
+  title: "H. General Legal Principles",
+  titleAr: "ح. المبادئ القانونية العامة",
+  content: (
+    <div className="space-y-3">
+      {[
+        {
+          q: "46. 'Pacta sunt servanda' means…",
+          options: ["A. Let the buyer beware", "B. Agreements must be kept ✅", "C. No one gives what he hasn't", "D. The thing speaks for itself"],
+          exp: "Latin legal principle of contract enforcement."
+        },
+        {
+          q: "47. 'Caveat emptor' means…",
+          options: ["A. Buyer beware ✅", "B. Seller beware", "C. Mutual consent", "D. Strict liability"],
+          exp: "Buyer must check goods."
+        },
+        {
+          q: "48. The burden of proof in civil cases is…",
+          options: ["A. Beyond reasonable doubt", "B. Balance of probabilities ✅", "C. Strict proof", "D. 100% certainty"],
+          exp: "Standard for civil law."
+        },
+        {
+          q: "49. A contract can be discharged by…",
+          options: ["A. Agreement", "B. Frustration", "C. Performance", "D. All of the above ✅"],
+          exp: "Several discharge modes."
+        },
+        {
+          q: "50. 'Res ipsa loquitur' means…",
+          options: ["A. Thing speaks for itself ✅", "B. Buyer beware", "C. Agreements kept", "D. Mutual promise"],
+          exp: "Used in negligence cases — obvious cause of harm."
+        }
+      ].map((item, idx) => (
+        <div key={idx} className="bg-white p-3 rounded-lg border border-gray-200">
+          <p className="font-semibold text-sm mb-2">{item.q}</p>
+          <div className="grid grid-cols-2 gap-1 text-xs mb-2">
+            {item.options.map((opt, i) => (
+              <p key={i} className={opt.includes('✅') ? 'text-green-700 font-bold' : ''}>{opt}</p>
+            ))}
+          </div>
+          <p className="text-xs text-gray-600 italic bg-blue-50 p-2 rounded">💡 {item.exp}</p>
+        </div>
+      ))}
+    </div>
+  )
+}
+```
+
+];
+
+const handlePrint = () => {
+window.print();
+};
+
+const nextPage = () => {
+if (currentPage < slides.length - 1) {
+setCurrentPage(currentPage + 1);
+}
+};
+
+const prevPage = () => {
+if (currentPage > 0) {
+setCurrentPage(currentPage - 1);
+}
+};
+
+return (
+<div className="min-h-screen bg-gray-100 p-8">
+<div className="max-w-4xl mx-auto">
+{/* Navigation Controls */}
+<div className="flex justify-between items-center mb-4 print:hidden">
+<button
+onClick={prevPage}
+disabled={currentPage === 0}
+className=“flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded disabled:bg-gray-400 disabled:cursor-not-allowed hover:bg-blue-700 transition”
+>
+<ChevronLeft size={20} />
+Previous
+</button>
+
+```
+      <div className="text-center">
+        <p className="text-sm text-gray-600">
+          Page {currentPage + 1} of {slides.length}
+        </p>
+      </div>
+
+      <button
+        onClick={handlePrint}
+        className="flex items-center gap-2 px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700 transition"
+      >
+        <Printer size={20} />
+        Print All
+      </button>
+
+      <button
+        onClick={nextPage}
+        disabled={currentPage === slides.length - 1}
+        className="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded disabled:bg-gray-400 disabled:cursor-not-allowed hover:bg-blue-
+```
